@@ -2,6 +2,15 @@ import sys
 from collections import defaultdict
 
 
+
+# ──────────────────────────────────────────────
+# Day 1 puzzle of AOC 2026 : https://adventofcode.com/2026/day/1
+#
+# The puzzle in short :
+# Given a list of numbers, return the multiplication between the 3 most common numbers and the multiplication between
+# the 3 least common numbers
+# ──────────────────────────────────────────────
+
 def load_puzzle(name):
     try:
         f = open(name)
@@ -24,6 +33,7 @@ if __name__ == '__main__':
         occurrences[value] +=1
 
     values_by_occurence = sorted(occurrences, key=occurrences.get, reverse=True)
+
     print("Highest values : ")
     print(values_by_occurence[0] * values_by_occurence[1] * values_by_occurence[2])
     print("Lowest values : ")
