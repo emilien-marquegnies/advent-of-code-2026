@@ -48,7 +48,8 @@ if __name__ == '__main__':
         # However this can give negative offsets so we add n to have a position offset
         # offset = (d-s + n) mod n
         # However this give values within [0,n-1] so we substract 1 in the mod and add 1 back outside to force range to
-        # be [1, n]
+        # be [1, n]rom the relationship d = (s + offset) mod n
+        # Which is : offset = (d-s) mod n
         # Which give us the below formula
         offset = (destination - current_index + n - 1) % n + 1
         total_distance+=offset
